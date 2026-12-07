@@ -65,7 +65,7 @@ stages:
         software_environment: r_datasets
         repository:
           url: https://github.com/omni-training/datasets
-          commit: 0d0b468
+          commit: 7604613
         parameters:
           - dataset_name: ["sc-mix"]
           # - dataset_name: ["sc-mix", "be1", "cb", "1.3m"]
@@ -90,7 +90,7 @@ stages:
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: d1f78f6
+          commit: 5cb4ebb
         parameters:
           - method_name: ["osca"]
             d_cluster: [0]
@@ -103,7 +103,7 @@ stages:
         software_environment: r_pipelines
         repository:
           url: https://github.com/omni-training/pipelines-r
-          commit: d1f78f6
+          commit: 5cb4ebb
         parameters:
           - method_name: ["bixverse"]
             d_cluster: [0]
@@ -154,7 +154,7 @@ stages:
         software_environment: metrics
         repository:
           url: https://github.com/omni-training/metrics
-          commit: add-gather
+          commit: 8148922
           entrypoint: compute
 
   - id: GATHER
@@ -172,7 +172,7 @@ stages:
         software_environment: "r_gather"
         repository:
           url: https://github.com/omni-training/metrics
-          commit: add-gather
+          commit: 8148922
           entrypoint: gather
 
  
