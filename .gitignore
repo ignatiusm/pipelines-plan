@@ -30,6 +30,8 @@ wheels/
 env/
 venv/
 ENV/
+.micromamba
+.direnv
 
 # Environment images
 *.sif
