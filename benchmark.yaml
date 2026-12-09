@@ -49,7 +49,6 @@ software_environments:
 #      - id: report.plots
 #        path: "report/plots.html"
 
-
 stages:
   - id: DATA
     outputs:
@@ -64,8 +63,8 @@ stages:
         name: loads scRNA datasets
         software_environment: r_datasets
         repository:
-          url: https://github.com/omni-training/datasets
-          commit: 7604613
+          url: https://github.com/ignatiusm/omnibenchmark-datasets
+          commit: 2f5230d
         parameters:
           - dataset_name: ["sc-mix"]
           # - dataset_name: ["sc-mix", "be1", "cb", "1.3m"]
@@ -174,5 +173,3 @@ stages:
           url: https://github.com/omni-training/metrics
           commit: 8148922
           entrypoint: gather
-
- 
