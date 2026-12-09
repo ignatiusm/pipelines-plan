@@ -26,7 +26,7 @@
           ];
           runScript = "bash";
           profile = ''
-            unset GTK_PATH
+            unset GTK_PATH # was pointing to /gnu/store
             export MAMBA_ROOT_PREFIX="$PWD/.micromamba"
             export PATH="$MAMBA_ROOT_PREFIX/envs/conda-base/bin:$PATH"
             export VIRTUAL_ENV="$PWD/.venv"
@@ -62,6 +62,10 @@
 
               export VIRTUAL_ENV="$PWD/.venv"
               export PATH="$VIRTUAL_ENV/bin:$PATH"
+
+              export R_LIBS_USER="/dev/null"
+              export R_PROFILE_USER="/dev/null"
+              export R_ENVIRON_USER="/dev/null"
             '';
           };
         }
