@@ -4,9 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
+    denet.url = "github:btraven00/denet/v0.11.3";
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, flake-utils, denet }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
@@ -17,6 +18,7 @@
             pkgs.python312
             pkgs.uv
             pkgs.micromamba
+            denet.packages.${system}.default
             pkgs.stdenv.cc.cc.lib
             pkgs.zlib
             pkgs.which
@@ -36,10 +38,10 @@
       in
       {
         devShells.default = pkgs.mkShell {
-           packages = [
-             pkgs.python312
-             pkgs.uv
-             pkgs.micromamba
+          packages = [
+            pkgs.python312
+            pkgs.uv
+            pkgs.micromamba
            ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             pkgs.apptainer
             fhsEnv
